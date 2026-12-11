@@ -1,0 +1,915 @@
+/* --- Corrige el pie de página de WordPress (#wpfooter) superponiéndose
+   a nuestro contenido. WordPress posiciona #wpfooter de forma absoluta
+   (bottom: 0) usando una altura calculada una sola vez al cargar la
+   página — como nuestro carrito/modal agregan contenido dinámicamente
+   después, esa altura queda desactualizada y el pie de página termina
+   flotando sobre nuestros botones. Forzamos flujo normal para que
+   siempre quede después de nuestro contenido, sin depender de ese
+   cálculo. --- */
+#wpfooter {
+	position: static !important;
+	margin-top: 40px;
+}
+
+/* --- Espacio inferior para evitar que el pie de página de WordPress
+   (#wpfooter, "Thank you for creating with WordPress...") se superponga
+   a los botones cuando el contenido es alto (ej. carrito con varios
+   productos + modal de pago). --- */
+.mi-pos-wrap {
+	padding-bottom: 80px;
+}
+
+/* ============================================================
+   WordPress ya trae su propia clase ".card" (usada en paneles
+   nativos como "Salud del sitio"), con max-width/min-width fijos
+   que chocan con las tarjetas de Bootstrap — comprimían nuestras
+   tarjetas de reporte a un ancho absurdamente angosto. Se
+   neutraliza solo dentro de nuestras propias pantallas, sin tocar
+   el resto del admin de WordPress.
+   ============================================================ */
+.mi-pos-wrap .card {
+	max-width: none;
+	min-width: 0;
+}
+
+/* --- Layout de dos columnas --- */
+.mi-pos-layout {
+	display: grid;
+	grid-template-columns: 1fr 360px;
+	gap: 24px;
+	align-items: start;
+}
+
+.mi-pos-column-cart {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 16px;
+	position: sticky;
+	top: 32px;
+}
+
+.mi-pos-column-cart h2 {
+	margin-top: 0;
+}
+
+/* --- Input de búsqueda/escaneo --- */
+.mi-pos-search-input {
+	width: 100%;
+	max-width: 600px;
+	font-size: 1.3em;
+	padding: 12px 16px;
+	margin: 16px 0;
+	border: 2px solid #ccc;
+	border-radius: 6px;
+}
+
+.mi-pos-search-input:focus {
+	border-color: #2271b1;
+	outline: none;
+}
+
+.mi-pos-status {
+	min-height: 1.4em;
+	margin-bottom: 12px;
+	font-style: italic;
+	color: #555;
+}
+
+/* --- Grid de resultados --- */
+.mi-pos-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 12px;
+}
+
+.mi-pos-grid-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	padding: 10px;
+	cursor: pointer;
+	transition: box-shadow 0.15s ease;
+}
+
+.mi-pos-grid-item:hover {
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.mi-pos-grid-item img {
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	background: #f0f0f0;
+}
+
+.mi-pos-grid-item-name {
+	font-weight: 600;
+	font-size: 0.95em;
+}
+
+.mi-pos-grid-item-price {
+	color: #2271b1;
+	font-weight: 600;
+	margin-top: 4px;
+}
+
+.mi-pos-grid-item-out-of-stock {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.mi-pos-grid-item-badge {
+	font-size: 0.75em;
+	color: #a00;
+	margin-top: 4px;
+}
+
+/* --- Panel del carrito --- */
+.mi-pos-cart-empty-msg {
+	color: #777;
+	font-style: italic;
+}
+
+.mi-pos-cart-item {
+	display: grid;
+	grid-template-columns: 40px 1fr auto auto auto;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 0;
+	border-bottom: 1px solid #eee;
+}
+
+.mi-pos-cart-item img {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+	border-radius: 4px;
+	background: #f0f0f0;
+}
+
+.mi-pos-cart-item-info {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.mi-pos-cart-item-name {
+	font-weight: 600;
+	font-size: 0.9em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.mi-pos-cart-item-price {
+	font-size: 0.8em;
+	color: #777;
+}
+
+.mi-pos-cart-item-price-original {
+	font-size: 0.8em;
+	color: #999;
+	text-decoration: line-through;
+}
+
+.mi-pos-cart-item-price-new {
+	font-size: 0.8em;
+	color: #b45309;
+	font-weight: 600;
+}
+
+.mi-pos-cart-item-reason {
+	display: block;
+	font-size: 0.75em;
+	color: #b45309;
+	font-style: italic;
+}
+
+.mi-pos-cart-item-qty {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.mi-pos-qty-btn {
+	width: 24px;
+	height: 24px;
+	border: 1px solid #ccc;
+	background: #f7f7f7;
+	border-radius: 4px;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.mi-pos-cart-item-subtotal {
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.mi-pos-cart-item-remove {
+	border: none;
+	background: none;
+	color: #a00;
+	font-size: 1.3em;
+	cursor: pointer;
+	line-height: 1;
+}
+
+.mi-pos-cart-footer {
+	margin-top: 16px;
+	padding-top: 12px;
+	border-top: 1px solid #ddd;
+}
+
+.mi-pos-cart-status {
+	min-height: 1.4em;
+	margin-bottom: 8px;
+	font-size: 0.9em;
+	font-weight: 600;
+}
+
+.mi-pos-cart-status-error {
+	color: #a00;
+}
+
+.mi-pos-cart-status-success {
+	color: #1a7a1a;
+}
+
+.mi-pos-cart-status-info {
+	color: #555;
+	font-weight: normal;
+	font-style: italic;
+}
+
+.mi-pos-cart-total-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 1.2em;
+	font-weight: 700;
+	margin-bottom: 12px;
+}
+
+.mi-pos-cart-footer .mi-pos-btn {
+	width: 100%;
+	margin-top: 8px;
+}
+
+.mi-pos-cart-footer .mi-pos-btn:disabled {
+	background: #ddd;
+	color: #999;
+	cursor: not-allowed;
+}
+
+.mi-pos-checkout-status {
+	margin-top: 10px;
+	font-size: 0.9em;
+	text-align: center;
+	color: #2a7a2a;
+}
+
+.mi-pos-checkout-status-error {
+	color: #a00;
+}
+
+/* --- Modal de confirmación --- */
+.mi-pos-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	z-index: 999999;
+}
+
+.mi-pos-hidden {
+	display: none !important;
+}
+
+.mi-pos-modal-card {
+	background: #fff;
+	border-radius: 8px;
+	padding: 24px;
+	width: 100%;
+	max-width: 380px;
+	text-align: center;
+}
+
+.mi-pos-confirm-image {
+	width: 140px;
+	height: 140px;
+	object-fit: cover;
+	border-radius: 6px;
+	background: #f0f0f0;
+	margin-bottom: 12px;
+}
+
+.mi-pos-confirm-name {
+	margin: 0 0 4px;
+}
+
+.mi-pos-confirm-price {
+	font-size: 1.3em;
+	font-weight: 700;
+	color: #2271b1;
+}
+
+.mi-pos-confirm-qty-row {
+	margin: 16px 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.mi-pos-confirm-qty-row input {
+	width: 70px;
+	text-align: center;
+}
+
+.mi-pos-confirm-price-toggle {
+	display: block;
+	margin-top: 12px;
+	font-size: 0.9em;
+	color: #555;
+	cursor: pointer;
+}
+
+.mi-pos-confirm-price-override {
+	margin-top: 10px;
+	padding: 12px;
+	background: #fff8e6;
+	border: 1px solid #f0d99b;
+	border-radius: 6px;
+	text-align: left;
+}
+
+.mi-pos-confirm-price-override label {
+	display: block;
+	font-size: 0.85em;
+	margin-bottom: 4px;
+	color: #555;
+}
+
+.mi-pos-confirm-price-override input {
+	width: 100%;
+	padding: 6px 8px;
+	margin-bottom: 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.mi-pos-confirm-price-override input:last-child {
+	margin-bottom: 0;
+}
+
+.mi-pos-modal-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.mi-pos-btn {
+	flex: 1;
+	padding: 10px;
+	border-radius: 6px;
+	border: none;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.mi-pos-btn-primary {
+	background: #2271b1;
+	color: #fff;
+}
+
+.mi-pos-btn-primary:disabled {
+	background: #a7a7a7;
+	cursor: not-allowed;
+}
+
+.mi-pos-btn-secondary {
+	background: #f0f0f0;
+	color: #333;
+}
+
+/* --- Modal de método de pago --- */
+.mi-pos-payment-total-row {
+	font-size: 1.1em;
+	margin-bottom: 16px;
+}
+
+.mi-pos-payment-method-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 10px;
+	text-align: left;
+}
+
+.mi-pos-payment-method-row label {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	cursor: pointer;
+}
+
+.mi-pos-payment-method-row input[type="number"] {
+	width: 130px;
+	padding: 6px 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.mi-pos-payment-method-row input[type="number"]:disabled {
+	background: #f0f0f0;
+	color: #999;
+}
+
+.mi-pos-payment-summary {
+	margin: 12px 0;
+	padding: 10px;
+	border-radius: 6px;
+	background: #eef6ee;
+	color: #2a7a2a;
+	font-size: 0.9em;
+	text-align: center;
+}
+
+.mi-pos-payment-summary-error {
+	background: #fdeaea;
+	color: #a00;
+}
+
+.mi-pos-cart-tax-note {
+	font-size: 0.75em;
+	color: #999;
+	margin: 4px 0 12px;
+	font-style: italic;
+}
+
+.mi-pos-payment-breakdown-row {
+	display: flex;
+	justify-content: space-between;
+	font-size: 0.9em;
+	color: #666;
+	margin: 4px 0;
+}
+
+/* --- Apertura de caja --- */
+.mi-pos-open-session-card {
+	max-width: 420px;
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 24px;
+	margin-top: 20px;
+}
+
+.mi-pos-open-session-card label {
+	display: block;
+	margin: 14px 0 4px;
+	font-weight: 600;
+}
+
+.mi-pos-open-session-card input {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.mi-pos-open-session-status {
+	min-height: 1.4em;
+	margin: 12px 0;
+	font-style: italic;
+	color: #2a7a2a;
+}
+
+.mi-pos-open-session-status-error {
+	color: #a00;
+}
+
+.mi-pos-open-session-card .mi-pos-btn {
+	width: 100%;
+	margin-top: 6px;
+}
+
+/* --- Banner de sesión activa --- */
+.mi-pos-session-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	background: #eef6ee;
+	border: 1px solid #cbe6cb;
+	border-radius: 6px;
+	padding: 10px 16px;
+	margin: 14px 0;
+}
+
+.mi-pos-session-banner .mi-pos-btn {
+	padding: 6px 14px;
+	width: auto;
+}
+
+/* --- Reporte de cierre de caja --- */
+.mi-pos-report-view {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	padding: 24px;
+	margin-top: 20px;
+}
+
+.mi-pos-report-meta {
+	color: #666;
+	margin-bottom: 20px;
+}
+
+.mi-pos-report-summary-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.mi-pos-report-card {
+	background: #f7f7f7;
+	border-radius: 6px;
+	padding: 14px;
+	text-align: center;
+}
+
+.mi-pos-report-card-label {
+	display: block;
+	font-size: 0.85em;
+	color: #777;
+	margin-bottom: 4px;
+}
+
+.mi-pos-report-card-value {
+	display: block;
+	font-size: 1.3em;
+	font-weight: 700;
+	color: #2271b1;
+}
+
+.mi-pos-report-table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 20px;
+}
+
+.mi-pos-report-table th,
+.mi-pos-report-table td {
+	text-align: left;
+	padding: 8px 10px;
+	border-bottom: 1px solid #eee;
+	font-size: 0.9em;
+}
+
+.mi-pos-report-table th {
+	background: #f7f7f7;
+	font-weight: 600;
+}
+
+#mi-pos-report-continue {
+	width: auto;
+	padding: 10px 24px;
+}
+
+.mi-pos-confirm-cost {
+	font-size: 0.85em;
+	color: #888;
+	margin-top: -6px;
+}
+
+.mi-pos-report-note {
+	font-size: 0.85em;
+	color: #888;
+	font-style: italic;
+	margin-bottom: 10px;
+}
+
+.mi-pos-report-sale-header td {
+	background: #eef3f8;
+	font-weight: 600;
+	color: #2271b1;
+	border-top: 2px solid #cbd8e6;
+	padding: 8px 10px;
+}
+
+.mi-pos-report-product-row td {
+	padding-left: 20px;
+}
+
+.mi-pos-report-actions {
+	display: flex;
+	gap: 10px;
+}
+
+.mi-pos-report-actions .mi-pos-btn {
+	width: auto;
+	padding: 10px 24px;
+	text-decoration: none;
+	text-align: center;
+	display: inline-block;
+}
+
+/* --- Pestañas de reportes (7/30 días) --- */
+.mi-pos-report-tabs {
+	display: flex;
+	gap: 8px;
+	margin: 16px 0;
+}
+
+.mi-pos-report-tab {
+	padding: 8px 18px;
+	border: 1px solid #ccc;
+	background: #f7f7f7;
+	border-radius: 4px;
+	cursor: pointer;
+	font-weight: 600;
+}
+
+.mi-pos-report-tab-active {
+	background: #2271b1;
+	color: #fff;
+	border-color: #2271b1;
+}
+
+.mi-pos-report-card-change {
+	display: block;
+	font-size: 0.8em;
+	margin-top: 4px;
+	color: #777;
+}
+
+.mi-pos-report-change-positive {
+	color: #2a7a2a;
+}
+
+.mi-pos-report-change-negative {
+	color: #a00;
+}
+
+.mi-pos-report-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	gap: 20px;
+	margin: 20px 0;
+}
+
+.mi-pos-report-column h3 {
+	margin-bottom: 8px;
+}
+
+.mi-pos-session-banner-actions {
+	display: flex;
+	gap: 8px;
+}
+
+.mi-pos-report-card-highlight {
+	background: #eef6ee;
+	border: 1px solid #cbe6cb;
+}
+
+#mi-pos-movement-modal label {
+	display: block;
+	margin: 12px 0 4px;
+	font-weight: 600;
+	text-align: left;
+}
+
+#mi-pos-movement-modal select,
+#mi-pos-movement-modal input {
+	width: 100%;
+	padding: 8px 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+.mi-pos-refunds-search-row {
+	display: flex;
+	gap: 10px;
+	margin: 16px 0;
+	max-width: 500px;
+}
+
+.mi-pos-refunds-search-row .mi-pos-search-input {
+	margin: 0;
+	flex: 1;
+}
+
+.mi-pos-refunds-search-row .mi-pos-btn {
+	width: auto;
+	padding: 0 20px;
+}
+
+/* --- Historial de ventas --- */
+.mi-pos-history-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: flex-end;
+	margin: 16px 0;
+}
+
+.mi-pos-history-filters input[type="text"] {
+	padding: 8px 10px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	min-width: 160px;
+}
+
+.mi-pos-history-filters label {
+	display: flex;
+	flex-direction: column;
+	font-size: 0.85em;
+	color: #555;
+	gap: 4px;
+}
+
+.mi-pos-history-filters label input {
+	padding: 7px 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
+.mi-pos-history-filters .mi-pos-btn {
+	width: auto;
+	padding: 9px 18px;
+}
+
+.mi-pos-history-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mi-pos-history-sale {
+	background: #fff;
+	border: 1px solid #ddd;
+	border-radius: 6px;
+	overflow: hidden;
+}
+
+.mi-pos-history-sale-header {
+	display: grid;
+	grid-template-columns: 160px 120px 1fr 120px 24px;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 12px 16px;
+	background: #fff;
+	border: none;
+	cursor: pointer;
+	text-align: left;
+	font-size: 0.95em;
+}
+
+.mi-pos-history-sale-header:hover {
+	background: #f7f7f7;
+}
+
+.mi-pos-history-sale-header-open {
+	background: #eef3f8;
+}
+
+.mi-pos-history-sale-number {
+	font-weight: 600;
+}
+
+.mi-pos-history-sale-total {
+	font-weight: 700;
+	color: #2271b1;
+	text-align: right;
+}
+
+.mi-pos-history-sale-arrow {
+	transition: transform 0.15s ease;
+}
+
+.mi-pos-history-sale-header-open .mi-pos-history-sale-arrow {
+	transform: rotate(180deg);
+}
+
+.mi-pos-history-sale-detail {
+	padding: 0 16px 16px;
+}
+
+.mi-pos-history-pagination {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-top: 20px;
+}
+
+.mi-pos-history-pagination .mi-pos-btn {
+	width: auto;
+	padding: 8px 16px;
+}
+
+.mi-pos-history-refund-badge {
+	display: inline-block;
+	background: #fdeaea;
+	color: #a00;
+	font-size: 0.75em;
+	font-weight: 600;
+	padding: 2px 8px;
+	border-radius: 10px;
+	white-space: nowrap;
+}
+
+.mi-pos-history-item-refunded {
+	background: #fff8f8;
+}
+
+.mi-pos-history-item-refunded td {
+	color: #a00;
+}
+
+/* ============================================================
+   Ajustes puntuales para la pantalla "Vender" con Bootstrap.
+   Solo lo que Bootstrap no resuelve por sí solo: tamaños de
+   imagen y el scroll interno del carrito (el bug reportado de
+   "la tarjeta no tiene scroll" se soluciona acá, con una altura
+   máxima + overflow-y, en vez de dejar que la tarjeta crezca sin
+   límite).
+   ============================================================ */
+
+.mi-pos-cart-card {
+	position: sticky;
+	top: 32px;
+}
+
+.mi-pos-cart-scroll {
+	max-height: 50vh;
+	overflow-y: auto;
+}
+
+.mi-pos-grid-item-img {
+	width: 100%;
+	height: 110px;
+	object-fit: cover;
+	background: #f0f0f0;
+}
+
+.mi-pos-grid-item-name {
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	min-height: 2.4em;
+}
+
+.mi-pos-grid-item-out-of-stock {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.mi-pos-cart-item-img {
+	width: 40px;
+	height: 40px;
+	object-fit: cover;
+	flex-shrink: 0;
+	background: #f0f0f0;
+}
+
+.mi-pos-confirm-image {
+	max-width: 160px;
+	max-height: 160px;
+	object-fit: cover;
+	background: #f0f0f0;
+}
+
+/* La primera fila de cada grupo de venta, en el reporte de cierre. */
+.mi-pos-report-sale-header td {
+	background: #eef3f8;
+	font-weight: 600;
+	color: #2271b1;
+}
+
+
+
+
+input[type=checkbox] {
+	margin: 0 !important;
+}
+
+.form-check .form-check-input {
+	float: none !important;
+}
